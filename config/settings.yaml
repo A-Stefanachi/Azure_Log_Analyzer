@@ -1,0 +1,9 @@
+log_level: INFO
+duckdb_log_path: logs/app_logs.duckdb
+output_dir: reports/
+filename_template: "{source_type}_KPI_Report_{environment}_{timestamp}.xlsx"
+
+business_hours:
+  start: 7
+  end: 19
+  weekdays_only: true

@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "log-analyzer"
+version = "0.1.0"
+description = "KPI analysis for Azure Data Factory and Databricks pipeline logs"
+authors = ["Andrea Stefanachi <andrea@stefanachi.com>"]
+readme = "README.md"
+packages = [{include = "log_analyzer", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pandas = "*"
+duckdb = "*"
+pydantic = "^2"
+pyyaml = "*"
+typer = "*"
+rich = "*"
+loguru = "*"
+openpyxl = "*"
+matplotlib = "*"
+httpx = "^0.28.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+pytest-cov = "*"
+ruff = "*"
+pre-commit = "*"
+
+[tool.poetry.scripts]
+log-analyzer = "log_analyzer.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["log_analyzer"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

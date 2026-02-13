@@ -1,0 +1,13 @@
+_legacy_code/
+.cursor/
+input/*
+reports/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+.cache/
+.cursorrules
+utils/

@@ -1,0 +1,65 @@
+source:
+  type: adf
+  file_pattern: "input/ADF_*.csv"
+  delimiter: ","
+
+columns:
+  timestamp: "TimeGenerated [UTC]"
+  timestamp_format: "%m/%d/%Y, %I:%M:%S.%f %p"
+  run_id: "RunId"
+  pipeline_name: "PipelineName"
+  status: "Status"
+  start_time: "Start [UTC]"
+  end_time: "End [UTC]"
+  resource_id: "ResourceId"
+  tags: "Tags"
+  failure_type: "FailureType"
+  parameters: "Parameters"
+  predecessors: "Predecessors"
+
+status_mapping:
+  success:
+    - "Succeeded"
+  failed:
+    - "Failed"
+  in_progress:
+    - "InProgress"
+
+environment_keywords:
+  - "DEV"
+  - "PRD"
+  - "PROD"
+  - "ACC"
+  - "TST"
+  - "TEST"
+  - "UAT"
+
+metrics:
+  - failure_rate
+  - avg_duration
+  - stddev_duration
+  - p50_duration
+  - p90_duration
+  - p99_duration
+  - executions_per_day
+  - failure_streak
+  - mttr
+  - peak_hour
+  - sla_compliance
+  - offhours_activity
+
+sla:
+  default_minutes: 60
+  overrides: {}
+
+cost:
+  enabled: true
+  currency: "EUR"
+  region: "westeurope"
+  # exchange_rate: 0.92  # Omit to auto-fetch from ECB; set explicitly to override
+  adf_default_diu: 4
+  adf_activities_per_pipeline: 8
+  adf_data_movement_fraction: 0.5
+  adf_use_managed_vnet: false
+  adf_external_activity_fraction: 0.0
+  adf_inactive_pipeline_count: 20
